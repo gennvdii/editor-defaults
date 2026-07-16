@@ -1,0 +1,26 @@
+# Editor defaults shared by the installer and the render helpers.
+
+[core]
+indent_style = "space"
+indent_size = 2
+end_of_line = "lf"
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[overrides.python]
+indent_size = 4
+max_line_length = 88
+
+[overrides.go]
+indent_style = "tab"
+indent_size = 4
+
+[overrides.rust]
+indent_size = 4
+max_line_length = 100
+
+[overrides.makefile]
+indent_style = "tab"
+
+[overrides.markdown]
+trim_trailing_whitespace = false
