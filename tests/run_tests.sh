@@ -33,6 +33,17 @@ case "$vim_out" in
   *) printf 'FAIL vim expandtab\n'; FAILURES=$((FAILURES + 1)) ;;
 esac
 
+tab_out=$(render_vim 4 tab)
+case "$tab_out" in
+  *"set noexpandtab"*) printf 'ok   vim tab style\n' ;;
+  *) printf 'FAIL vim tab style\n'; FAILURES=$((FAILURES + 1)) ;;
+esac
+
+case "$(render_vscode 4 tab)" in
+  *'"editor.insertSpaces": false'*) printf 'ok   vscode tab style\n' ;;
+  *) printf 'FAIL vscode tab style\n'; FAILURES=$((FAILURES + 1)) ;;
+esac
+
 json_out=$(render_vscode 2 space)
 printf '%s' "$json_out" | python3 -m json.tool >/dev/null
 printf 'ok   vscode json\n'
